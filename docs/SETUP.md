@@ -52,7 +52,7 @@ Copy `topicPrefix` from `CONFIG` in `web/index.html` (for example `smartbin-b0p1
 ## 3. Upload the Wi-Fi sketch
 
 1. In the Arduino IDE, install the **Arduino UNO R4 Boards** package and the **ArduinoMqttClient** library. `WiFiS3` comes with the board package.
-2. Open `arduino/smart_bin_wifi/smart_bin_wifi.ino`, then fill in `arduino_secrets.h` (it opens as a tab): Wi-Fi name and password, and the topic name from step 2. Leave the broker user and password empty. The board only joins **2.4 GHz** Wi-Fi.
+2. In `arduino/smart_bin_wifi/`, copy `arduino_secrets.example.h` to `arduino_secrets.h` (a fresh clone does not have it, because it is kept out of GitHub). Open `smart_bin_wifi.ino` and fill in `arduino_secrets.h` (it opens as a tab): Wi-Fi name and password, and the topic name from step 2. Leave the broker user and password empty. The board only joins **2.4 GHz** Wi-Fi.
 3. Set the bin order in the sketch: `TURNS[4] = {0, 1, 2, 3}` is how many turns from home reach Energy, Mix, Bio and Metal. Change it to match your carousel.
 4. Upload. In the Serial Monitor at 9600 baud you should see the base home, then `Wi-Fi connected` and `Broker connected, bin online`.
    If Wi-Fi fails, update the board's connectivity firmware (Tools → Firmware Updater).

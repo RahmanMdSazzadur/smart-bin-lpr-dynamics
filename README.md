@@ -106,7 +106,7 @@ The web app must run on an `https://` page, because browsers only allow the came
 
 | Part | Purpose |
 |---|---|
-| Arduino UNO R4 WiFi | Controls the motors and connects to the broker over Wi-Fi |
+| Arduino UNO R4 WiFi | Controls the motors; its on-board ESP32-S3 module connects to the broker over Wi-Fi |
 | Continuous-rotation servo (D6) | Turns the 4-section carousel |
 | 2 × continuous-rotation servos (D7, D5) | Tilt the platform to spill the item |
 | HC-SR04 ultrasonic sensor (D10 trig, D9 echo) | Homing: finds the start position |
@@ -122,6 +122,7 @@ web/dashboard.html                   Customer dashboard (also embedded in the ap
 web/version.json                     Latest version number, for automatic updates
 arduino/smart_bin/smart_bin.ino      The team's original, tested motor sketch (USB serial)
 arduino/smart_bin_wifi/              Wi-Fi version: original motor code + MQTT
+arduino/smart_bin_wifi/arduino_secrets.example.h   Template for your Wi-Fi and topic settings
 .githooks/pre-commit                 Stamps the version number on every commit
 docs/SETUP.md                        Full setup guide
 submission/                          Pitch deck and demo video
@@ -168,9 +169,24 @@ The simulation found two bugs, which we fixed:
 
 ---
 
+## Prototype vs. product
+
+The hackathon build cut a few corners to fit into 48 hours:
+
+| | Hackathon prototype | Product |
+|---|---|---|
+| Camera | A phone above the platform runs the web app | A built-in camera module |
+| Fill sensors | Live sensor on Bio only; the other compartments estimate from item counts | An ultrasonic fill sensor in every compartment (the app already listens on `fill/<compartment>`) |
+
+Estimated cost: about **€30** in parts and assembly per unit, for a target price of **€50**.
+
+---
+
 ## Try it
 
-- **Without hardware:** open the [live app](https://rahmanmdsazzadur.github.io/smart-bin/web/) on a phone or laptop. The dashboard opens first. The admin panel (camera and AI) needs the PIN, which we can share with the assessors on request.
+- **Watch it:** the [demo video](https://drive.google.com/file/d/1eL3hZEr2-LJMiY8Sw7f0AMWgQFhSsGXp/view?usp=sharing) shows the full loop: item on the platform, AI decision, carousel and tilt.
+- **Without hardware:** open the [customer dashboard](https://rahmanmdsazzadur.github.io/smart-bin/web/dashboard.html) on a phone or laptop to see the live view. The [full app](https://rahmanmdsazzadur.github.io/smart-bin/web/) opens on the dashboard; the admin panel (camera and AI) needs a PIN, which we share on request.
+- **Run your own copy:** fork the repo, set your own `topicPrefix`, Groq key and admin PIN in `CONFIG` in `web/index.html`, and host it on GitHub Pages. Everything else is in the setup guide below.
 - **With hardware:** follow the step-by-step [setup guide](docs/SETUP.md): wiring, uploading the sketch, hosting the app and calibration.
 
 ---
@@ -194,14 +210,17 @@ The simulation found two bugs, which we fixed:
 
 **LPR DYNAMICS**
 
-- Denilson Fernandes
-- Shoaib Iqbal Sirazi
-- Abu Saimoom
-- Htin Lwin
+| Member | Role |
+|---|---|
+| [Md Sazzadur Rahman](https://www.linkedin.com/in/rahmansazzad/) | Web app and dashboard (camera, item detection, vision AI, MQTT), motor drivers |
+| [Htin Kyaw Lwin](https://www.linkedin.com/in/htin-kyaw-lwin-b82a94272/) | Electrical: wiring and connection diagrams, driver assembly, Arduino code and parameters |
+| [Abu Saimoom](https://www.linkedin.com/in/abu-saimoom-9530902b1/) | Mechanical design and assembly |
+| [Shoaib Iqbal Sirazi](https://www.linkedin.com/in/shoaib-iqbal-sirazi-b9a323362/) | Mechanical design and assembly |
+| [Denilson Fernandes](https://www.linkedin.com/in/denilsonncferndandes/) | Mechanical design and assembly |
 
 ## Acknowledgements
 
 - [Groq](https://groq.com) and [Google Gemini](https://ai.google.dev) for the vision AI APIs
 - [HiveMQ](https://www.hivemq.com/mqtt/public-mqtt-broker/) for the free public MQTT broker
 - [Arduino](https://www.arduino.cc) for the UNO R4 WiFi, `ArduinoMqttClient` and `Servo` libraries
-- Built with help from Claude Code (Anthropic)
+- [LUTES](https://www.linkedin.com/company/lut-entrepreneurship-society/), [LUT University](https://www.lut.fi) and the J. Hyneman Center lab for running the hackathon and the workshop tools
