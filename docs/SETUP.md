@@ -93,7 +93,7 @@ Models, Live mode, sensitivity and the broker host are fixed in the `CONFIG` blo
 
 ## Customer dashboard
 
-The dashboard is built into the app (the **Dashboard | Admin** switch at the bottom). `web/dashboard.html` (`https://<user>.github.io/smart-bin/web/dashboard.html`) is the same dashboard on its own, with no switch: a read-only screen for customers, on any phone, tablet or monitor. It shows whether the bin is online, the last item, an estimated fill level and today's count for each compartment, and a message feed: items sorted, items that need emptying first, items that need manual sorting, and compartments that are almost full or full.
+The dashboard is built into the app (the **Dashboard | Admin** switch at the bottom). `web/dashboard.html` (`https://<user>.github.io/<repo>/web/dashboard.html`) is the same dashboard on its own, with no switch: a read-only screen for customers, on any phone, tablet or monitor. It shows whether the bin is online, the last item, an estimated fill level and today's count for each compartment, and a message feed: items sorted, items that need emptying first, items that need manual sorting, and compartments that are almost full or full.
 
 The camera app (`index.html`) publishes this as a retained JSON message on `<topic>/state`, so a dashboard opened later still shows the latest numbers. The bin has no fill sensor, so fill levels count items: `binCapacity` in `CONFIG` (25 by default) is how many items make a compartment full. After emptying a compartment, tap its button under **Bin emptied** in the camera app.
 

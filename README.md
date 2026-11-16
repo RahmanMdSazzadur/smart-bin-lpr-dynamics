@@ -6,8 +6,8 @@ A phone camera above the bin's platform spots each new item. A vision AI identif
 
 | | |
 |---|---|
-| **Live app** | https://rahmanmdsazzadur.github.io/smart-bin/web/ |
-| **Customer dashboard** | https://rahmanmdsazzadur.github.io/smart-bin/web/dashboard.html |
+| **Live app** | https://rahmanmdsazzadur.github.io/smart-bin-lpr-dynamics/web/ |
+| **Customer dashboard** | https://rahmanmdsazzadur.github.io/smart-bin-lpr-dynamics/web/dashboard.html |
 | **Demo video** | [submission/demo-video.mp4](submission/demo-video.mp4) · [Google Drive](https://drive.google.com/file/d/1eL3hZEr2-LJMiY8Sw7f0AMWgQFhSsGXp/view?usp=sharing) |
 | **Pitch deck** | [submission/pitch-deck.pdf](submission/pitch-deck.pdf) · [Google Drive](https://drive.google.com/file/d/1XFOPu7cMR98BJfQHbd0KJuJy4U8VFfaI/view?usp=sharing) |
 | **Team** | LPR DYNAMICS |
@@ -185,7 +185,7 @@ Estimated cost: about **€30** in parts and assembly per unit, for a target pri
 ## Try it
 
 - **Watch it:** the [demo video](https://drive.google.com/file/d/1eL3hZEr2-LJMiY8Sw7f0AMWgQFhSsGXp/view?usp=sharing) shows the full loop: item on the platform, AI decision, carousel and tilt.
-- **Without hardware:** open the [customer dashboard](https://rahmanmdsazzadur.github.io/smart-bin/web/dashboard.html) on a phone or laptop to see the live view. The [full app](https://rahmanmdsazzadur.github.io/smart-bin/web/) opens on the dashboard; the admin panel (camera and AI) needs a PIN, which we share on request.
+- **Without hardware:** open the [customer dashboard](https://rahmanmdsazzadur.github.io/smart-bin-lpr-dynamics/web/dashboard.html) on a phone or laptop to see the live view. The [full app](https://rahmanmdsazzadur.github.io/smart-bin-lpr-dynamics/web/) opens on the dashboard; the admin panel (camera and AI) needs a PIN, which we share on request.
 - **Run your own copy:** fork the repo, set your own `topicPrefix` and admin PIN in `CONFIG` in `web/index.html`, host it on GitHub Pages, and add your own Groq API key on the app's setup page (address + `#setup`). Keys are never stored in the repo. Everything else is in the setup guide below.
 - **With hardware:** follow the step-by-step [setup guide](docs/SETUP.md): wiring, uploading the sketch, hosting the app and calibration.
 
