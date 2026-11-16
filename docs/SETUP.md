@@ -23,7 +23,7 @@ The app has to be on an `https://` page because Chrome only allows the camera th
 
 The public broker has no passwords, so the topics start with a topic name (`topicPrefix` in `CONFIG` in `web/index.html`). The same name goes in `arduino_secrets.h`.
 
-**Built-in secrets:** the Groq API key and the topic name are written into `CONFIG` so every device works without setup. The page is public, so anyone can read them: they could use up the free Groq limits or send commands to the bin. If Groq disables the key, create a new one and replace `groqKey` in `CONFIG`.
+**API keys:** no API key is stored in the code. On each device that runs the camera, open the app with `#setup` at the end of the address (or tap the big result text 5 times) and paste your free Groq API key (and optionally a Gemini key). It is saved only in that browser. The topic name is still public in `CONFIG`, so anyone who reads it could send commands to the bin; pick your own random one.
 
 | Topic | Direction | Messages |
 |---|---|---|

@@ -186,7 +186,7 @@ Estimated cost: about **€30** in parts and assembly per unit, for a target pri
 
 - **Watch it:** the [demo video](https://drive.google.com/file/d/1eL3hZEr2-LJMiY8Sw7f0AMWgQFhSsGXp/view?usp=sharing) shows the full loop: item on the platform, AI decision, carousel and tilt.
 - **Without hardware:** open the [customer dashboard](https://rahmanmdsazzadur.github.io/smart-bin/web/dashboard.html) on a phone or laptop to see the live view. The [full app](https://rahmanmdsazzadur.github.io/smart-bin/web/) opens on the dashboard; the admin panel (camera and AI) needs a PIN, which we share on request.
-- **Run your own copy:** fork the repo, set your own `topicPrefix`, Groq key and admin PIN in `CONFIG` in `web/index.html`, and host it on GitHub Pages. Everything else is in the setup guide below.
+- **Run your own copy:** fork the repo, set your own `topicPrefix` and admin PIN in `CONFIG` in `web/index.html`, host it on GitHub Pages, and add your own Groq API key on the app's setup page (address + `#setup`). Keys are never stored in the repo. Everything else is in the setup guide below.
 - **With hardware:** follow the step-by-step [setup guide](docs/SETUP.md): wiring, uploading the sketch, hosting the app and calibration.
 
 ---
@@ -196,7 +196,7 @@ Estimated cost: about **€30** in parts and assembly per unit, for a target pri
 - **No photos are stored.** Each photo goes to the AI service once to be classified and is not saved by the app.
 - **Admin PIN:** only a SHA-256 hash of the PIN is in the code, and admin locks itself whenever the app is left.
 - **Wi-Fi passwords** stay in `arduino_secrets.h`, which is excluded from the repository.
-- **Known limitation:** to make the demo work on any phone without setup, the free-tier Groq key and the MQTT topic name are included in the public web app. Someone reading the code could use up the free AI quota or send commands to the bin. For a real deployment, the next step is a small server that keeps the AI key private and authenticates the bin's commands (see below).
+- **Known limitation:** the AI key is entered per device and never stored in the repo, but the MQTT topic name is still in the public web app, so someone reading the code could send commands to the bin. For a real deployment, the next step is a small server that keeps the AI key private and authenticates the bin's commands (see below).
 
 ## Limitations and future work
 

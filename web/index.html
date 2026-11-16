@@ -601,6 +601,9 @@
   <!-- Hidden setup page: only shown when the address ends with #setup -->
   <section id="setupCard" class="card" hidden>
     <h2>Setup (this device only, optional)</h2>
+    <label for="groqKey">Groq API key (needed for sorting; saved on this device only)
+      <input id="groqKey" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_…">
+    </label>
     <label for="apiKey">Gemini API key (this device; used when none is built in)
       <input id="apiKey" type="password" autocomplete="off" spellcheck="false" placeholder="Leave empty">
     </label>
@@ -610,7 +613,7 @@
     <label for="mqttPass">Broker password (optional)
       <input id="mqttPass" type="password" autocomplete="off" spellcheck="false">
     </label>
-    <div class="hint">Saved only on this device. The Groq key and topic name are built into CONFIG in index.html.</div>
+    <div class="hint">Saved only on this device. The topic name is set in CONFIG in index.html.</div>
     <button id="setupDone" class="btn primary" style="margin-top:14px">Done</button>
   </section>
 
@@ -694,7 +697,7 @@
     const LIVE_ITEM_TEXT = 'An item has just been placed on the platform and is still. Call sort_item now.';
 
     // Set automatically on every commit by .githooks/pre-commit; must match web/version.json.
-    const APP_VERSION = '20261011131914';
+    const APP_VERSION = '20261116083207';
 
     // Fixed settings. Nobody can change these from the page; edit them here and push to GitHub.
     const CONFIG = {
@@ -710,15 +713,15 @@
       //   python3 -c "import hashlib;print(hashlib.sha256(b'smartbin-admin:1234').hexdigest())"
       adminPinHash: '10200b9d7767df4b0ffed3e7e09a264582e91d111d56f742591baf664d75307f',
       mqttHost: 'broker.hivemq.com',  // host name, or a full wss:// address
-      // Built in so every device works without setup. This file is public, so anyone can
-      // read these. Split only to avoid automatic leak scanners, not to hide them.
-      geminiKey: '',   // never put a Gemini key here (Google deletes public keys); add it per device on the setup page
-      groqKey: ['REMOVED'].join(''),
+      // Never put API keys here: this file is public. Add them per device on the setup page
+      // (page address + #setup); they are saved only in that browser.
+      geminiKey: '',
       topicPrefix: 'smartbin-b0p1r0mw5c', // must match SECRET_TOPIC_PREFIX in arduino_secrets.h
     };
 
     // Optional extras, saved per device on the hidden setup page (page address + #setup).
     const DEFAULTS = {
+      groqKey: '',     // Groq API key for photo classification, saved on this device only
       apiKey: '',
       mqttUser: '',
       mqttPass: '',
@@ -1543,7 +1546,7 @@
     }
 
     async function classifyGroq(image) {
-      if (!settings.groqKey) throw new Error('No Groq API key in CONFIG.');
+      if (!settings.groqKey) throw new Error('No Groq API key on this device. Open the setup page (address + #setup) and add one.');
 
       // Not enough of this minute's budget left: wait for it to refill first.
       const refillMs = groqWaitMs();
@@ -1941,7 +1944,7 @@
       liveStart();
     }
 
-    for (const name of ['apiKey', 'mqttUser', 'mqttPass']) {
+    for (const name of ['groqKey', 'apiKey', 'mqttUser', 'mqttPass']) {
       const input = $(name);
       input.value = settings[name];
       input.addEventListener('input', () => saveSetting(name, input.value.trim())); // save while typing
@@ -1952,6 +1955,7 @@
           if (!CONFIG.geminiKey) settings.geminiKey = settings.apiKey;
           restartLive();
         }
+        else if (name === 'groqKey') { /* used on the next photo */ }
         else if (bin.ws) bin.ws.close(); // reconnects with the new settings
       });
     }
