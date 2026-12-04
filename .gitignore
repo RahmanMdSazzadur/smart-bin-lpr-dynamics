@@ -1,2 +1,13 @@
+﻿# Hardware Wi-Fi & API secrets
 arduino/smart_bin_wifi/arduino_secrets.h
+.env
+.env.local
+
+# OS & Editor files
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local build caches
+build/
