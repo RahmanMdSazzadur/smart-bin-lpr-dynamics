@@ -212,10 +212,10 @@ Estimated cost: about **€30** in parts and assembly per unit, for a target pri
 
 | Member | Role |
 |---|---|
-| [Md Sazzadur Rahman](https://www.linkedin.com/in/rahmansazzad/) | Web app and dashboard (camera, item detection, vision AI, MQTT), motor drivers |
+| [Md Sazzadur Rahman](https://www.linkedin.com/in/rahmansazzad/) ([GitHub](https://github.com/RahmanMdSazzadur)) | Web app and dashboard (camera, item detection, vision AI, MQTT), motor drivers |
 | [Htin Kyaw Lwin](https://www.linkedin.com/in/htin-kyaw-lwin-b82a94272/) | Electrical: wiring and connection diagrams, driver assembly, Arduino code and parameters |
-| [Abu Saimoom](https://www.linkedin.com/in/abu-saimoom-9530902b1/) | Mechanical design and assembly |
-| [Shoaib Iqbal Sirazi](https://www.linkedin.com/in/shoaib-iqbal-sirazi-b9a323362/) | Mechanical design and assembly |
+| [Abu Saimoom](https://www.linkedin.com/in/abu-saimoom-9530902b1/) ([GitHub](https://github.com/do-it-gif)) | Mechanical design and assembly |
+| [Shoaib Iqbal Sirazi](https://www.linkedin.com/in/shoaib-iqbal-sirazi-b9a323362/) ([GitHub](https://github.com/shoaibsirazi-krk)) | Mechanical design and assembly |
 | [Denilson Fernandes](https://www.linkedin.com/in/denilsonncferndandes/) | Mechanical design and assembly |
 
 ## Acknowledgements
